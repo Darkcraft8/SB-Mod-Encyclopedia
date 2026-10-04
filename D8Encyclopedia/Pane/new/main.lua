@@ -132,7 +132,7 @@ require "/shared/darkcraft8/d8ToolTipUtil/tooltips.lua"
     end
 
     function update(dt)
-        uptime = uptime + dt
+        uptime = (uptime + dt) % 18000
         if (paneActionTimer or 0) > 0 then paneActionTimer = (paneActionTimer or 0) - script.updateDt() end
         local show = string.find(widget.getChildAt(storage.mousePosition or {0, 0}) or "null", "category")
         updateCategoryPos(dt, show)
@@ -175,7 +175,7 @@ require "/shared/darkcraft8/d8ToolTipUtil/tooltips.lua"
             return cursorPos
         end
         local relativeCursorPos = getRelativeCursorPos()
-        logString["cursorPosition"] = lang.camRelativePos .. sb.printJson({util.round(relativeCursorPos[1]), util.round(relativeCursorPos[2])})
+        if (canvasStorage.debug or (storage.curCategory or {}).debug) then logString["cursorPosition"] = lang.camRelativePos .. sb.printJson({util.round(relativeCursorPos[1]), util.round(relativeCursorPos[2])}) end
         
         if subScript then if subScript["update"] then pcall(subScript["update"], dt) end else subScript = {} end
 
@@ -192,24 +192,28 @@ require "/shared/darkcraft8/d8ToolTipUtil/tooltips.lua"
         if storage.curCategory then
             local effsize = copy(storage.curCategory.size)
             if not effsize then 
-                effsize = {2^16, 2^16}
+                effsize = {65536, 65536} -- [2^16, 2^16]
             end
             if effsize then
                 local canvasSize = canvas:size()
                 local canvasCenter = canvas:anchor("center")
-                logString["canvasSize"] = "canvasSize : " .. sb.printJson(canvasSize)
-                logString["canvasCenter"] = "canvasCenter : " .. sb.printJson(canvasCenter)
+                if (canvasStorage.debug or (storage.curCategory or {}).debug) then logString["canvasSize"] = "canvasSize : " .. sb.printJson(canvasSize) end
+                if (canvasStorage.debug or (storage.curCategory or {}).debug) then logString["canvasCenter"] = "canvasCenter : " .. sb.printJson(canvasCenter) end
                 if #effsize == 2 then
+                    local abs = {
+                        math.abs(effsize[1]),
+                        math.abs(effsize[2])
+                    }
                     effsize = {
-                        -math.abs(effsize[1]),
-                        -math.abs(effsize[2]),
-                         math.abs(effsize[1]),
-                         math.abs(effsize[2])
+                        -abs[1],
+                        -abs[2],
+                        abs[1],
+                        abs[2]
                     }
                 end
                 
                 if sizeOffset then
-                    logString["sizeOffset"] = "size offset : ".. sb.printJson(sizeOffset or {})
+                    if (canvasStorage.debug or (storage.curCategory or {}).debug) then logString["sizeOffset"] = "size offset : ".. sb.printJson(sizeOffset or {}) end
                     effsize[1] = effsize[1] + sizeOffset[1]
                     effsize[2] = effsize[2] + sizeOffset[2]
                     effsize[3] = effsize[3] + sizeOffset[1]
@@ -232,7 +236,7 @@ require "/shared/darkcraft8/d8ToolTipUtil/tooltips.lua"
                     util.clamp(canvasStorage.nextCamPos[2], -max[2], -min[2])
                 }
                 local canvLeftSmaller, canvBottomSmaller, canvRightSmaller, canvTopSmaller = (effsize[1] >= -canvasCenter[1]), (effsize[2] >= -canvasCenter[2]), (effsize[3] <= canvasCenter[1]), (effsize[4] <= canvasCenter[1])
-                logString["canvaswindowsizebool"] = "canvas window size bool : " .. string.format("left %s, bottom %s, right %s, top %s", canvLeftSmaller, canvBottomSmaller, canvRightSmaller, canvTopSmaller)
+                if (canvasStorage.debug or (storage.curCategory or {}).debug) then logString["canvaswindowsizebool"] = "canvas window size bool : " .. string.format("left %s, bottom %s, right %s, top %s", canvLeftSmaller, canvBottomSmaller, canvRightSmaller, canvTopSmaller) end
                 if canvLeftSmaller and canvRightSmaller then
                     canvasStorage.nextCamPos[1] = (sizeOffset or {})[1] or 0
                     min[1] = 0
@@ -244,12 +248,13 @@ require "/shared/darkcraft8/d8ToolTipUtil/tooltips.lua"
                     max[2] = 0
                 end
                 
-                if storage.curCategory.size then
+                if storage.curCategory.size and (canvasStorage.debug or (storage.curCategory or {}).debug) then
                     logString["mincameraposition"] = "min camera position : "..sb.printJson(min)
                     logString["maxcameraposition"] = "max camera position : "..sb.printJson(max)
                 end
             end
         end
+        
         if (canvasStorage.debug or (storage.curCategory or {}).debug) then displayLog() end
     end
 
@@ -310,7 +315,7 @@ require "/shared/darkcraft8/d8ToolTipUtil/tooltips.lua"
                 verticalAnchor = "top", -- top, mid, bottom
                 wrapWidth = nil -- wrap width in pixels or nil
             }
-            canvas:drawText(logString, textPositioning, 7, {255, 161, 0})
+            canvas:drawText(logString, textPositioning, 8, {255, 161, 0})
             index = index + 1
         end
     end

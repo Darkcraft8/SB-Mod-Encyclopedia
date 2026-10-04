@@ -34,7 +34,7 @@
                                     "value" : "Crafted Through: ^orange;Engineer's Table^reset;"
                                 },
                                 "labelScrollArea"  : { "children": { "labelText" : {
-                                    "value" : ""
+                                    "value" : "It serves as an indirect upgrade to the campfire, allowing you to cook a more varied palette of foods."
                                 } } } 
                             } 
                         }

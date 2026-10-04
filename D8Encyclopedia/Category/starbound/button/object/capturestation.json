@@ -34,7 +34,7 @@
                                     "value" : "Crafted Through: ^orange;Architect's Table^reset;"
                                 },
                                 "labelScrollArea"  : { "children": { "labelText" : {
-                                    "value" : "The Capture Station allow to create item and object to capture and take care of creature you may find on your journey."
+                                    "value" : "The ^orange;Capture Station^reset; allow creating items and objects to capture and take care of creatures you may find on your journey."
                                 } } } 
                             } 
                         }

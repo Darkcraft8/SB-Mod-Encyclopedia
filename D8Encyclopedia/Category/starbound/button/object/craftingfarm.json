@@ -34,7 +34,7 @@
                                     "value" : "Crafted Through: ^orange;Inventor's Table^reset;"
                                 },
                                 "labelScrollArea"  : { "children": { "labelText" : {
-                                    "value" : "The Foraging Table is used to craft item and object aimed at the care of crops and livestock."
+                                    "value" : "The ^orange;Foraging Table^reset; is used to craft items and objects aimed at the care of crops and livestock."
                                 } } } 
                             } 
                         }

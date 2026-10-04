@@ -91,7 +91,7 @@
 
             "startPos" : [0, 0],
             "endPos" : [-100, 0],
-            "color" : [255, 255, 255, 255],
+            "color" : [255, 255, 255, 100],
             "lineWidth" : 3,
 
             "parallax" : 0,
@@ -100,8 +100,7 @@
             "encyclopedia" : {
                 "wave" : {
                     "startStrenght" : 1,
-                    "endStrenght" : 1,
-                    "endColor" : [255, 255, 255, 150]
+                    "endStrenght" : 1
                 }
             }
         },
@@ -113,7 +112,7 @@
 
             "startPos" : [0, 0],
             "endPos" : [0, 36],
-            "color" : [255, 255, 255, 255],
+            "color" : [255, 255, 255, 100],
             "lineWidth" : 3,
 
             "parallax" : 0,
@@ -122,8 +121,7 @@
             "encyclopedia" : {
                 "wave" : {
                     "startStrenght" : 1,
-                    "endStrenght" : 1,
-                    "endColor" : [255, 255, 255, 150]
+                    "endStrenght" : 1
                 }
             }
         },
@@ -141,7 +139,7 @@
 
             "startPos" : [0, 36],
             "endPos" : [-36, 36],
-            "color" : [0, 0, 0, 255],
+            "color" : [255, 255, 255, 100],
             "lineWidth" : 3,
 
             "parallax" : 0,
@@ -150,8 +148,7 @@
             "encyclopedia" : {
                 "wave" : {
                     "startStrenght" : 1,
-                    "endStrenght" : 1,
-                    "endColor" : [0, 0, 0, 150]
+                    "endStrenght" : 1
                 }
             }
         },
@@ -169,7 +166,7 @@
 
             "startPos" : [0, 36],
             "endPos" : [-66, 36],
-            "color" : [0, 0, 0, 255],
+            "color" : [255, 255, 255, 100],
             "lineWidth" : 3,
 
             "parallax" : 0,
@@ -178,8 +175,7 @@
             "encyclopedia" : {
                 "wave" : {
                     "startStrenght" : 1,
-                    "endStrenght" : 1,
-                    "endColor" : [255, 255, 255, 150]
+                    "endStrenght" : 1
                 }
             }
         },
@@ -197,7 +193,7 @@
 
             "startPos" : [0, 36],
             "endPos" : [-96, 36],
-            "color" : [0, 0, 0, 255],
+            "color" : [255, 255, 255, 100],
             "lineWidth" : 3,
 
             "parallax" : 0,
@@ -206,8 +202,7 @@
             "encyclopedia" : {
                 "wave" : {
                     "startStrenght" : 1,
-                    "endStrenght" : 1,
-                    "endColor" : [255, 255, 255, 150]
+                    "endStrenght" : 1
                 }
             }
         },
@@ -226,7 +221,7 @@
 
             "startPos" : [0, 36],
             "endPos" : [36, 36],
-            "color" : [0, 0, 0, 255],
+            "color" : [255, 255, 255, 100],
             "lineWidth" : 3,
 
             "parallax" : 0,
@@ -235,8 +230,7 @@
             "encyclopedia" : {
                 "wave" : {
                     "startStrenght" : 1,
-                    "endStrenght" : 1,
-                    "endColor" : [0, 0, 0, 150]
+                    "endStrenght" : 1
                 }
             }
         },
@@ -255,7 +249,7 @@
 
             "startPos" : [0, 36],
             "endPos" : [66, 36],
-            "color" : [0, 0, 0, 255],
+            "color" : [255, 255, 255, 100],
             "lineWidth" : 3,
 
             "parallax" : 0,
@@ -264,8 +258,7 @@
             "encyclopedia" : {
                 "wave" : {
                     "startStrenght" : 1,
-                    "endStrenght" : 1,
-                    "endColor" : [255, 255, 255, 150]
+                    "endStrenght" : 1
                 }
             }
         },
@@ -277,7 +270,7 @@
 
             "startPos" : [0, 36],
             "endPos" : [0, 66],
-            "color" : [0, 0, 0, 255],
+            "color" : [255, 255, 255, 100],
             "lineWidth" : 3,
 
             "parallax" : 0,
@@ -286,8 +279,7 @@
             "encyclopedia" : {
                 "wave" : {
                     "startStrenght" : 1,
-                    "endStrenght" : 1,
-                    "endColor" : [255, 255, 255, 150]
+                    "endStrenght" : 1
                 }
             }
         },
@@ -305,7 +297,7 @@
 
             "startPos" : [0, 66],
             "endPos" : [-36, 66],
-            "color" : [0, 0, 0, 255],
+            "color" : [255, 255, 255, 100],
             "lineWidth" : 3,
 
             "parallax" : 0,
@@ -314,8 +306,7 @@
             "encyclopedia" : {
                 "wave" : {
                     "startStrenght" : 1,
-                    "endStrenght" : 1,
-                    "endColor" : [255, 255, 255, 150]
+                    "endStrenght" : 1
                 }
             }
         },
@@ -333,7 +324,7 @@
 
             "startPos" : [0, 66],
             "endPos" : [-66, 66],
-            "color" : [0, 0, 0, 255],
+            "color" : [255, 255, 255, 100],
             "lineWidth" : 3,
 
             "parallax" : 0,
@@ -342,8 +333,7 @@
             "encyclopedia" : {
                 "wave" : {
                     "startStrenght" : 1,
-                    "endStrenght" : 1,
-                    "endColor" : [255, 255, 255, 150]
+                    "endStrenght" : 1
                 }
             }
         },
@@ -361,7 +351,7 @@
 
             "startPos" : [0, 66],
             "endPos" : [-96, 66],
-            "color" : [0, 0, 0, 255],
+            "color" : [255, 255, 255, 100],
             "lineWidth" : 3,
 
             "parallax" : 0,
@@ -370,8 +360,7 @@
             "encyclopedia" : {
                 "wave" : {
                     "startStrenght" : 1,
-                    "endStrenght" : 1,
-                    "endColor" : [255, 255, 255, 150]
+                    "endStrenght" : 1
                 }
             }
         },
@@ -383,7 +372,7 @@
 
             "startPos" : [0, 66],
             "endPos" : [0, 96],
-            "color" : [255, 255, 255, 255],
+            "color" : [255, 255, 255, 100],
             "lineWidth" : 3,
 
             "parallax" : 0,
@@ -392,8 +381,7 @@
             "encyclopedia" : {
                 "wave" : {
                     "startStrenght" : 1,
-                    "endStrenght" : 1,
-                    "endColor" : [255, 255, 255, 150]
+                    "endStrenght" : 1
                 }
             }
         }
@@ -440,7 +428,7 @@
                                         "labelScrollArea"  : {
                                             "children": {
                                                 "labelText" : {
-                                                    "value" : "Hello and welcome!\nStarbound is a sandbox game with light rpg and survival elements where you will be exploring a mulitude of planets for materials and resources."
+                                                    "value" : "Hello and welcome!\nStarbound is a sandbox game with light RPG and survival elements where you will be exploring a multitude of planets for materials and resources."
                                                 }
                                             }
                                         }
@@ -483,7 +471,7 @@
                         "popup",
                         {
                             "gui" : {
-                                "labelTitle" : { "value" : "THE DIFFERENT PLAYER RESOURCES" },
+                                "labelTitle" : { "value" : "The Different Player Resources" },
                                 "labelLayout" : {
                                     "children" : {
                                         "labelScrollArea"  : {

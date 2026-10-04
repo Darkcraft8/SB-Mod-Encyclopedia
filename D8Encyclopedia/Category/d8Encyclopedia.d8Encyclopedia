@@ -207,7 +207,7 @@
                        "labelScrollArea"  : {
                         "children": {
                          "labelText" : {
-                          "value" : "| V1.0.4.5 - Re-Written : Initial Release of the rewritten interface"
+                          "value" : "| V1.0.5 : Added small description text animations, changed some category config and added the possibility of object popup to load recipes from item parameters (upgrade materials for example)\n\n| V1.0.4.5 - Re-Written : Initial Release of the rewritten interface"
                      } } } } }
                     }
                 }

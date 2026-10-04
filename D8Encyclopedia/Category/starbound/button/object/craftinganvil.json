@@ -34,7 +34,7 @@
                                     "value" : "Crafted Through: ^orange;Inventor's Table^reset;"
                                 },
                                 "labelScrollArea"  : { "children": { "labelText" : {
-                                    "value" : "The Anvil is used to craft armors and weapons.\n\nIt also can be used to craft some single-use items."
+                                    "value" : "The ^orange;Anvil^reset; is used to craft armors and weapons.\n\nIt can also be used to craft some single-use items."
                                 } } } 
                             } 
                         }

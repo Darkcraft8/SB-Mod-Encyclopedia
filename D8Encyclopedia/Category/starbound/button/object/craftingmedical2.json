@@ -34,7 +34,7 @@
                                     "value" : "Upgrade: ^orange;Apothecary^reset;"
                                 },
                                 "labelScrollArea"  : { "children": { "labelText" : {
-                                    "value" : ""
+                                    "value" : "This upgrade give access to more recipes."
                                 } } } 
                             } 
                         }

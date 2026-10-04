@@ -34,7 +34,7 @@
                                     "value" : "Crafted Through: ^orange;Engineer's Table^reset;"
                                 },
                                 "labelScrollArea"  : { "children": { "labelText" : {
-                                    "value" : "The Apothecary grant access to medicinal items."
+                                    "value" : "The ^orange;Apothecary^white; grants access to medicinal items."
                                 } } } 
                             } 
                         }

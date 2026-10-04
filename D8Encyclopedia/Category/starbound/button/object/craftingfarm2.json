@@ -34,7 +34,7 @@
                                     "value" : "Upgrade: ^orange;Foraging Table^reset;"
                                 },
                                 "labelScrollArea"  : { "children": { "labelText" : {
-                                    "value" : "The Agricultural Station in upgrade that give access to more recipes."
+                                    "value" : "This upgrade give access to more recipes."
                                 } } } 
                             } 
                         }

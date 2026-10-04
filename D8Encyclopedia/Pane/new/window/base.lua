@@ -7,9 +7,12 @@ local textSpeedOverwrite
 local textSound
 update = function(dt)
     if not doDescriptionFill then doDescriptionFill = config.getParameter("doDescriptionFill", true) end
+    if not descriptionFillType then descriptionFillType = config.getParameter("descriptionFillType", "scupted") end
     if doDescriptionFill then
-        textFill(dt, "labelLayout.labelScrollArea.labelText", true, true)
-        textFill(dt, "labelTitle", false, false)
+        if textFill[descriptionFillType] then
+            textFill[descriptionFillType](dt, "labelLayout.labelScrollArea.labelText", true, true)
+            textFill[descriptionFillType](dt, "labelTitle", false, false)
+        end
     end
 end
 
@@ -36,55 +39,113 @@ textFillStorage = {
         extraDotNumber = 1
     }
 }
-textFill = function(dt, widgetPath, showSkip, showDot)
-    if not textFillStorage[widgetPath] then 
-        textFillStorage[widgetPath] = copy(textFillStorage.template)
-        textFillStorage[widgetPath].widgetPath = widgetPath
-        textFillStorage[widgetPath].str = segmentString(widget.getText(widgetPath) or "")
-        widget.setText(widgetPath, "")
-        textFillStorage[widgetPath].textSpeedOverwrite = (widget.getData(widgetPath) or {}).textSpeedOverwrite or config.getParameter("textSpeedOverwrite")
-        textFillStorage[widgetPath].finished = false
-    end
-    
-    if not textSound then textSound = config.getParameter("textSound", "/assetmissing.wav") end
-    if not textFillStorage[widgetPath].str then
-        textFillStorage[widgetPath].str = segmentString(widget.getText(widgetPath) or "")
-    else
-        local speed = math.max((textFillStorage[widgetPath].textSpeedOverwrite or ((#textFillStorage[widgetPath].str) * 0.01) ), 20)
-        local str = ""
-        if textFillStorage[widgetPath].time < (#textFillStorage[widgetPath].str) then
-            textFillStorage[widgetPath].time = math.min(textFillStorage[widgetPath].time + (dt * speed), #textFillStorage[widgetPath].str)
-            if showSkip then str = config.getParameter("waitTextStr", "^red,shadow;Btn == Anim:Skip()^reset;\n") end
-        else
-            textFillStorage[widgetPath].finished = true
+textFill = {
+    scupted = function(dt, widgetPath, showSkip, showDot)
+        if not textFillStorage[widgetPath] then 
+            textFillStorage[widgetPath] = copy(textFillStorage.template)
+            textFillStorage[widgetPath].widgetPath = widgetPath
+            textFillStorage[widgetPath].str = segmentString(widget.getText(widgetPath) or "")
+            widget.setText(widgetPath, "")
+            textFillStorage[widgetPath].textSpeedOverwrite = (widget.getData(widgetPath) or {}).textSpeedOverwrite or config.getParameter("textSpeedOverwrite")
+            textFillStorage[widgetPath].finished = false
         end
-        textFillStorage[widgetPath].extraDotNumber = (textFillStorage[widgetPath].extraDotNumber + (dt)) % 3
         
-        for i = 1, math.floor(textFillStorage[widgetPath].time) do
-            str = str .. textFillStorage[widgetPath].str[i]
-        end
-        if (textFillStorage[widgetPath].time == (#textFillStorage[widgetPath].str)) then
-            textFillStorage[widgetPath].finished = true
-            if showDot then
-                str = str .. "\n"
-                for i2 = 1, 1 + math.floor(textFillStorage[widgetPath].extraDotNumber) do 
-                    str = str .. "."
-                end
-                if (textFillStorage[widgetPath].extraDotNumber - math.floor(textFillStorage[widgetPath].extraDotNumber)) <= 0.01 then
-                    pane.playSound(textSound, 0)
-                end
-            end
+        if not textSound then textSound = config.getParameter("textSound", "/assetmissing.wav") end
+        if not textFillStorage[widgetPath].str then
+            textFillStorage[widgetPath].str = segmentString(widget.getText(widgetPath) or "")
         else
-            str = str .. string.format("-:^gray;|%s", (#textFillStorage[widgetPath].str) - math.floor(textFillStorage[widgetPath].time))
+            local speed = math.max((textFillStorage[widgetPath].textSpeedOverwrite or ((#textFillStorage[widgetPath].str) * 0.01) ), 20)
+            local str = ""
+            if textFillStorage[widgetPath].time < (#textFillStorage[widgetPath].str) then
+                textFillStorage[widgetPath].time = math.min(textFillStorage[widgetPath].time + (dt * speed), #textFillStorage[widgetPath].str)
+                if showSkip then str = config.getParameter("waitTextStr", "^red,shadow;Btn == Anim:Skip()^reset;\n") end
+            else
+                textFillStorage[widgetPath].finished = true
+            end
+            textFillStorage[widgetPath].extraDotNumber = (textFillStorage[widgetPath].extraDotNumber + (dt)) % 3
+            
+            for i = 1, math.floor(textFillStorage[widgetPath].time) do
+                str = str .. textFillStorage[widgetPath].str[i]
+            end
+            if (textFillStorage[widgetPath].time == (#textFillStorage[widgetPath].str)) then
+                textFillStorage[widgetPath].finished = true
+                if showDot then
+                    str = str .. "\n"
+                    for i2 = 1, 1 + math.floor(textFillStorage[widgetPath].extraDotNumber) do 
+                        str = str .. "."
+                    end
+                    if (textFillStorage[widgetPath].extraDotNumber - math.floor(textFillStorage[widgetPath].extraDotNumber)) <= 0.01 then
+                        pane.playSound(textSound, 0)
+                    end
+                end
+            else
+                str = str .. string.format("-:^gray;|%s", (#textFillStorage[widgetPath].str) - math.floor(textFillStorage[widgetPath].time))
+            end
+            widget.setText(widgetPath, str)
+            if not (math.floor(textFillStorage[widgetPath].prevTime) == math.floor(textFillStorage[widgetPath].time)) then
+                pane.playSound(textSound, 0)
+            end
+            textFillStorage[widgetPath].prevTime = copy(textFillStorage[widgetPath].time)
         end
-        widget.setText(widgetPath, str)
-        if not (math.floor(textFillStorage[widgetPath].prevTime) == math.floor(textFillStorage[widgetPath].time)) then
-            pane.playSound(textSound, 0)
-        end
-        textFillStorage[widgetPath].prevTime = copy(textFillStorage[widgetPath].time)
-    end
 
-end
+    end,
+    random = function(dt, widgetPath, showSkip, showDot)
+        if not textFillStorage[widgetPath] then 
+            textFillStorage[widgetPath] = copy(textFillStorage.template)
+            textFillStorage[widgetPath].widgetPath = widgetPath
+            textFillStorage[widgetPath].str = segmentString(widget.getText(widgetPath) or "")
+            widget.setText(widgetPath, "")
+            textFillStorage[widgetPath].textSpeedOverwrite = (widget.getData(widgetPath) or {}).textSpeedOverwrite or config.getParameter("textSpeedOverwrite")
+            textFillStorage[widgetPath].finished = false
+        end
+        
+        if not textSound then textSound = config.getParameter("textSound", "/assetmissing.wav") end
+        if not textFillStorage[widgetPath].str then
+            textFillStorage[widgetPath].str = segmentString(widget.getText(widgetPath) or "")
+        else
+            local speed = math.max((textFillStorage[widgetPath].textSpeedOverwrite or ((#textFillStorage[widgetPath].str) * 0.01) ), 20)
+            local str = ""
+            if textFillStorage[widgetPath].time < (#textFillStorage[widgetPath].str) then
+                textFillStorage[widgetPath].time = math.min(textFillStorage[widgetPath].time + (dt * speed), #textFillStorage[widgetPath].str)
+                if showSkip then str = config.getParameter("waitTextStr", "^red,shadow;Btn == Anim:Skip()^reset;\n") end
+            else
+                textFillStorage[widgetPath].finished = true
+            end
+            textFillStorage[widgetPath].extraDotNumber = (textFillStorage[widgetPath].extraDotNumber + (dt)) % 3
+            
+            for i = 1, math.floor(textFillStorage[widgetPath].time) do
+                str = str .. textFillStorage[widgetPath].str[i]
+            end
+            if (textFillStorage[widgetPath].time == (#textFillStorage[widgetPath].str)) then
+                textFillStorage[widgetPath].finished = true
+                if showDot then
+                    str = str .. "\n"
+                    for i2 = 1, 1 + math.floor(textFillStorage[widgetPath].extraDotNumber) do 
+                        str = str .. "."
+                    end
+                    if (textFillStorage[widgetPath].extraDotNumber - math.floor(textFillStorage[widgetPath].extraDotNumber)) <= 0.01 then
+                        pane.playSound(textSound, 0)
+                    end
+                end
+            else
+                local rStr = ""
+                local rStrT = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890"
+                for i = 1, 3 do 
+                    local roll = math.random(1, math.max(string.len(rStrT), 1))
+                    rStr = rStr .. string.sub(rStrT, roll, roll)
+                end
+                
+                str = str .. string.format("^gray;%s|%s", rStr, (#textFillStorage[widgetPath].str) - math.floor(textFillStorage[widgetPath].time))
+            end
+            widget.setText(widgetPath, str)
+            if not (math.floor(textFillStorage[widgetPath].prevTime) == math.floor(textFillStorage[widgetPath].time)) then
+                pane.playSound(textSound, 0)
+            end
+            textFillStorage[widgetPath].prevTime = copy(textFillStorage[widgetPath].time)
+        end
+
+    end
+}
 
 prepareItemList = function(items, matchInputParameters, recipeTooltip)
     local template = {

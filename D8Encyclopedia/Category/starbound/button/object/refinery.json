@@ -34,7 +34,7 @@
                                     "value" : "Crafted Through: ^orange;Engineer's Table^reset;"
                                 },
                                 "labelScrollArea"  : { "children": { "labelText" : {
-                                    "value" : "The Refinery allow to convert ores into pixel."
+                                    "value" : "The ^orange;Refinery^reset; allow to convert ores into pixels."
                                 } } } 
                             } 
                         }

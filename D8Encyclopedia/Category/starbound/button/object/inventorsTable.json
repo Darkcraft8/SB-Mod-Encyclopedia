@@ -34,7 +34,7 @@
                                     "value" : "Crafted Through: Plain Crafting"
                                 },
                                 "labelScrollArea"  : { "children": { "labelText" : {
-                                    "value" : "The Inventor's Station serve has a progression hub throughout your playthrough.\n\nSome of the most important object(s) will be found here."
+                                    "value" : "The ^orange;Inventor's Station^reset; serves as a progression hub throughout your playthrough.\n\nSome of the most important object(s) will be found here."
                                 } } } 
                             } 
                         }

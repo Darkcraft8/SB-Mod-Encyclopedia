@@ -61,8 +61,8 @@ renderType.line = function(cfg, curFrame, background, backgroundIndex)
         shouldDrawLine = false
         local posOffsetStart, posOffsetEnd = vec2.sub(startPos, background.startPos), vec2.sub(endPos, background.endPos)
         local absDist = vec2.mag(vec2.sub(background.startPos, background.endPos))
-        local segmentCount = background.encyclopedia.wave.segmentCount or math.max(math.ceil(12 * (absDist / 120)), 12)
-        local speed, range = (background.encyclopedia.wave.speed or (segmentCount * 0.5)), (background.encyclopedia.wave.range or (segmentCount * 0.1))
+        local segmentCount = background.encyclopedia.wave.segmentCount or math.max(math.ceil(6 * (absDist / 120)), 4)
+        local speed, range = (background.encyclopedia.wave.speed or math.max(segmentCount * 0.5, 4)), (background.encyclopedia.wave.range or math.max(segmentCount * 0.1, 1))
         speed = speed / segmentCount
         
             

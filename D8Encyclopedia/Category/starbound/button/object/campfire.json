@@ -34,7 +34,7 @@
                                     "value" : "Crafted Through: Plain Crafting"
                                 },
                                 "labelScrollArea"  : { "children": { "labelText" : {
-                                    "value" : "The Campfire allow you to cook basic meal."
+                                    "value" : "The ^orange;Campfire^reset; allows you to cook basic meal."
                                 } } } 
                             } 
                         }
