@@ -17,14 +17,17 @@ function updateRecipe()
     local recipeTemp = config.getParameter("recipePart", {})
     if not recipeStorage then
         if type(recipe) == "string" then
+            --sb.logInfo("recipe %s | %s : %s", recipe, string.find(recipe, "[.]recipe"), string.find(recipe, "[:]"))
             if string.find(recipe, "[.]recipe") then
                 recipe = root.assetJson(recipe)
             elseif string.find(recipe, "[:]") then
                 -- item:arcana_crafting_main_1:upgradeStages.1.interactData.upgradeMaterials
+                
                 local segments = segmentPath(recipe)
                 local type = segments[1]
                 local itemName = segments[2]
-                local path = {} 
+                local path = {}
+                --sb.logInfo("recipe %s\nsegments %s", recipe, sb.printJson(segments))
                 for i=3, #segments do
                     table.insert(path, segments[i])
                 end

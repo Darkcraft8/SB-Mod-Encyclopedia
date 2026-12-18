@@ -79,7 +79,7 @@ textFill = {
                     end
                 end
             else
-                str = str .. string.format("-:^gray;|%s", (#textFillStorage[widgetPath].str) - math.floor(textFillStorage[widgetPath].time))
+                str = str .. string.format("-:^gray;|%s", tostring( (#textFillStorage[widgetPath].str) - math.floor(textFillStorage[widgetPath].time) ))
             end
             widget.setText(widgetPath, str)
             if not (math.floor(textFillStorage[widgetPath].prevTime) == math.floor(textFillStorage[widgetPath].time)) then

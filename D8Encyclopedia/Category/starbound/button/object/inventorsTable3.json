@@ -34,7 +34,7 @@
                                     "value" : "Upgrading: ^orange;Engineer's Table^reset;"
                                 },
                                 "labelScrollArea"  : { "children": { "labelText" : {
-                                    "value" : "You can now craft even more stuff ^yellow;^reset;_^yellow;^reset;"
+                                    "value" : "You can now craft even more stuff :D"
                                 } } } 
                             } 
                         }
